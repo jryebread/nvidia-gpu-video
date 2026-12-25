@@ -1,0 +1,11 @@
+import type * as THREE from 'three';
+import type {Shot} from '../engine/lens';
+import {hook, pay} from './desk';
+import {coreShot, wallShot, copyShot} from './micro';
+import {chipShot, waitShot, brushShot, vramShot} from './chip';
+import {powerShot} from './power';
+import {crackerShot, chamberShot, finsShot} from './heat';
+import {dlssShot} from './dlss';
+export type Def = {name: string; a: number; b: number; build: (gl: THREE.WebGLRenderer) => Shot};
+export const SHOTS: Def[] = [hook, coreShot, wallShot, copyShot, chipShot, waitShot, brushShot, vramShot, powerShot, crackerShot, chamberShot, finsShot, dlssShot, pay];
+export const shotAt = (t: number) => SHOTS.find((s) => t >= s.a && t < s.b) ?? SHOTS[SHOTS.length - 1];

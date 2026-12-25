@@ -1,0 +1,28 @@
+{
+  "name": "gpu-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Film out/how-a-gpu-is-built.mp4 --codec h264 --color-space bt709 --crf 16 --props='{\"samples\":24,\"captions\":true,\"audio\":true}'",
+    "draft": "remotion render src/index.ts Film out/draft.mp4 --codec h264 --color-space bt709 --scale 0.5 --props='{\"samples\":4,\"captions\":true,\"audio\":true}'",
+    "still": "remotion still src/index.ts Film out/still.png --frame=1440",
+    "typecheck": "tsc -p .",
+    "events": "mkdir -p out && esbuild tools/events.ts --bundle --platform=node --format=cjs --outfile=out/events.cjs --log-level=error && node out/events.cjs > audio/events.json",
+    "mix": "npm run events && python3 audio/mix.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/three": "0.188.0",
+    "esbuild": "0.28.2",
+    "puppeteer-core": "26.3.0",
+    "typescript": "7.1.2"
+  }
+}

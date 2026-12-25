@@ -1,0 +1,9 @@
+This is one pixel on your screen, this is the GPU that controls 8 million of them, but how do you build one?
+Start with one tiny calculator, it works out the color of one pixel, that's a core,
+but your screen has 8 million pixels, and they change 60 times a second, so you copy that core 20,000 times, that's the GPU chip,
+but now they're all waiting for data, it's like 20,000 painters sharing one bucket, so you surround the chip with memory, and give every side its own supply, that's the VRAM,
+but the chip runs on about one volt, and your wall would fry it, so you line up rows of tiny power converters, that's the VRM,
+but now you've got a space heater the size of a cracker, so you press on a hollow copper plate, with liquid inside that boils the heat away, that's the vapor chamber,
+but that heat still needs somewhere to go, so you add metal fins, and fans to blast it out, that's the graphics card,
+but even that's too slow for the best-looking games, so it cheats, it draws one pixel, and AI guesses the next 15, that's DLSS,
+and the top one costs about 2,000 dollars, that's Nvidia, all that, just to light up something this small.
